@@ -27,8 +27,9 @@ account) are created automatically the first time you run the app.
 
 ## Default admin login
 
-- **Username:** `admin`
-- **Password:** `admin123`
+The admin account is created automatically the first time you run the app.
+Set the username and password in `app.py`'s `seed_data()` function before
+running it, or use `change_admin_password.py` to update it afterward.
 
 Log in with this account and you'll be sent straight to `/admin` — the
 dashboard for managing bookings, rooms, contact messages, and feedback.
