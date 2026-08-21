@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — Hotel RN{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <p class="eyebrow">Admin</p>
+  <h1>Dashboard</h1>
+</section>
+
+<section class="section">
+  <div class="admin-nav">
+    <a href="{{ url_for('admin_dashboard') }}" class="active">Overview</a>
+    <a href="{{ url_for('admin_bookings') }}">Bookings</a>
+    <a href="{{ url_for('admin_rooms') }}">Rooms</a>
+    <a href="{{ url_for('admin_messages') }}">Messages</a>
+    <a href="{{ url_for('admin_feedback') }}">Feedback</a>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <span class="stat-number">{{ stats.total_bookings }}</span>
+      <span class="stat-label">Total bookings</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">{{ stats.pending_bookings }}</span>
+      <span class="stat-label">Pending bookings</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">{{ stats.total_users }}</span>
+      <span class="stat-label">Registered guests</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">{{ stats.total_messages }}</span>
+      <span class="stat-label">Contact messages</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">{{ stats.total_feedback }}</span>
+      <span class="stat-label">Feedback entries</span>
+    </div>
+  </div>
+
+  <h2 class="admin-subhead">Recent bookings</h2>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th>Guest</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {% for b in recent_bookings %}
+        <tr>
+          <td>{{ b.full_name }}</td>
+          <td>{{ b.room.room_type }}</td>
+          <td>{{ b.check_in.strftime('%d %b %Y') }}</td>
+          <td>{{ b.check_out.strftime('%d %b %Y') }}</td>
+          <td><span class="status-pill status-{{ b.status }}">{{ b.status }}</span></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No bookings yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

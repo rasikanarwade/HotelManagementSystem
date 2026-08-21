@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Book Your Stay — Hotel RN{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <p class="eyebrow">Reserve a room</p>
+  <h1>Book your stay</h1>
+</section>
+
+<section class="section narrow">
+  <form method="POST" action="{{ url_for('booking') }}" class="stacked-form">
+    <div class="form-group">
+      <label for="name">Full name</label>
+      <input type="text" id="name" name="name" value="{{ current_user.username if current_user }}" required>
+    </div>
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" value="{{ current_user.email if current_user }}" required>
+    </div>
+    <div class="form-group">
+      <label for="check-in-date">Check-in date</label>
+      <input type="date" id="check-in-date" name="check_in_date" required>
+    </div>
+    <div class="form-group">
+      <label for="check-out-date">Check-out date</label>
+      <input type="date" id="check-out-date" name="check_out_date" required>
+    </div>
+    <div class="form-group">
+      <label for="room-type">Room type</label>
+      <select id="room-type" name="room_type" required>
+        <option value="">Select room type</option>
+        {% for room in rooms %}
+        <option value="{{ room.id }}" {{ "selected" if preselected_room_id == room.id }}>
+          {{ room.room_type }} — ₹{{ "{:,}".format(room.price_per_night) }}/night
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="number-of-guests">Number of guests</label>
+      <input type="number" id="number-of-guests" name="guests" min="1" max="10" required>
+    </div>
+    <button type="submit" class="btn-solid btn-large">Book now</button>
+  </form>
+  <p class="form-note">Payment is collected at the front desk on arrival. You'll receive a confirmation once the hotel reviews your booking.</p>
+</section>
+{% endblock %}

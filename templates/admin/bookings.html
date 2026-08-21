@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Manage Bookings — Hotel RN{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <p class="eyebrow">Admin</p>
+  <h1>Bookings</h1>
+</section>
+
+<section class="section">
+  <div class="admin-nav">
+    <a href="{{ url_for('admin_dashboard') }}">Overview</a>
+    <a href="{{ url_for('admin_bookings') }}" class="active">Bookings</a>
+    <a href="{{ url_for('admin_rooms') }}">Rooms</a>
+    <a href="{{ url_for('admin_messages') }}">Messages</a>
+    <a href="{{ url_for('admin_feedback') }}">Feedback</a>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Guest</th><th>Email</th><th>Room</th><th>Check-in</th><th>Check-out</th>
+          <th>Guests</th><th>Status</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in bookings %}
+        <tr>
+          <td>{{ b.full_name }}</td>
+          <td>{{ b.email }}</td>
+          <td>{{ b.room.room_type }}</td>
+          <td>{{ b.check_in.strftime('%d %b %Y') }}</td>
+          <td>{{ b.check_out.strftime('%d %b %Y') }}</td>
+          <td>{{ b.guests }}</td>
+          <td><span class="status-pill status-{{ b.status }}">{{ b.status }}</span></td>
+          <td class="action-links">
+            <a href="{{ url_for('admin_update_booking', booking_id=b.id, new_status='confirmed') }}">Confirm</a>
+            <a href="{{ url_for('admin_update_booking', booking_id=b.id, new_status='cancelled') }}">Cancel</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8">No bookings yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

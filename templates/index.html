@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Hotel RN — Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Est. in the city center</p>
+    <h1>A quiet, well-kept<br>address in the heart<br>of the city.</h1>
+    <p class="hero-sub">Hotel RN pairs unfussy comfort with attentive service — for a night, a week, or a stopover between meetings.</p>
+    <a href="{{ url_for('rooms') }}" class="btn-solid btn-large">View rooms</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <p class="eyebrow">Featured stays</p>
+    <h2>Rooms guests return for</h2>
+  </div>
+
+  <div class="room-grid">
+    {% for room in rooms %}
+    <div class="room-card">
+      {% if room.image_filename %}
+      <img class="room-card-image real" src="{{ url_for('static', filename='images/' + room.image_filename) }}" alt="{{ room.room_type }}">
+      {% else %}
+      <div class="room-card-image" data-room="{{ room.room_type }}"></div>
+      {% endif %}
+      <div class="room-card-body">
+        <h3>{{ room.room_type }}</h3>
+        <p>{{ room.description }}</p>
+        <div class="room-card-footer">
+          <span class="price">₹{{ "{:,}".format(room.price_per_night) }} <small>/ night</small></span>
+          <a href="{{ url_for('booking', room_id=room.id) }}" class="btn-outline">Book</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section band">
+  <div class="band-inner">
+    <div class="band-copy">
+      <p class="eyebrow">Why Hotel RN</p>
+      <h2>Three things we don't compromise on</h2>
+    </div>
+    <div class="band-grid">
+      <div class="band-item">
+        <span class="band-number">Clean</span>
+        <p>Rooms turned over to a strict, checked standard before every arrival.</p>
+      </div>
+      <div class="band-item">
+        <span class="band-number">Central</span>
+        <p>Walking distance from the business district, stations and the old town.</p>
+      </div>
+      <div class="band-item">
+        <span class="band-number">Personal</span>
+        <p>A small front-desk team that remembers your name by the second stay.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

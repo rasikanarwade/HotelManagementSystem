@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Rooms — Hotel RN{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <p class="eyebrow">Accommodation</p>
+  <h1>Our rooms</h1>
+  <p class="page-sub">From a single room for a short stay to the Presidential Suite for something special.</p>
+</section>
+
+<section class="section">
+  <div class="room-grid">
+    {% for room in rooms %}
+    <div class="room-card">
+      {% if room.image_filename %}
+      <img class="room-card-image real" src="{{ url_for('static', filename='images/' + room.image_filename) }}" alt="{{ room.room_type }}">
+      {% else %}
+      <div class="room-card-image" data-room="{{ room.room_type }}"></div>
+      {% endif %}
+      <div class="room-card-body">
+        <h3>{{ room.room_type }}</h3>
+        <p>{{ room.description }}</p>
+        <div class="room-card-footer">
+          <span class="price">₹{{ "{:,}".format(room.price_per_night) }} <small>/ night</small></span>
+          <a href="{{ url_for('booking', room_id=room.id) }}" class="btn-outline">Book</a>
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <p>No rooms available right now — please check back soon.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Log In — Hotel RN{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+  <div class="auth-card">
+    <h1>Log in</h1>
+    <form method="POST" action="{{ url_for('login', next=request.args.get('next')) }}" class="stacked-form">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required autofocus>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+      </div>
+      <button type="submit" class="btn-solid btn-large full-width">Log in</button>
+    </form>
+    <p class="auth-switch">Don't have an account? <a href="{{ url_for('signup') }}">Sign up</a></p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Hotel RN{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="{{ url_for('home') }}" class="brand">
+      <span class="brand-mark">RN</span>
+      <span class="brand-name">Hotel&nbsp;RN</span>
+    </a>
+
+    <nav class="main-nav">
+      <ul>
+        <li><a href="{{ url_for('home') }}" class="{{ 'active' if request.endpoint == 'home' }}">Home</a></li>
+        <li><a href="{{ url_for('rooms') }}" class="{{ 'active' if request.endpoint == 'rooms' }}">Rooms</a></li>
+        <li><a href="{{ url_for('services') }}" class="{{ 'active' if request.endpoint == 'services' }}">Services</a></li>
+        <li><a href="{{ url_for('about') }}" class="{{ 'active' if request.endpoint == 'about' }}">About</a></li>
+        <li><a href="{{ url_for('contact') }}" class="{{ 'active' if request.endpoint == 'contact' }}">Contact</a></li>
+        <li><a href="{{ url_for('feedback') }}" class="{{ 'active' if request.endpoint == 'feedback' }}">Feedback</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      {% if current_user %}
+        {% if current_user.is_admin %}
+          <a href="{{ url_for('admin_dashboard') }}" class="btn-ghost">Admin</a>
+        {% else %}
+          <a href="{{ url_for('my_bookings') }}" class="btn-ghost">My bookings</a>
+        {% endif %}
+        <a href="{{ url_for('logout') }}" class="btn-solid">Log out</a>
+      {% else %}
+        <a href="{{ url_for('signup') }}" class="btn-ghost">Sign up</a>
+        <a href="{{ url_for('login') }}" class="btn-solid">Log in</a>
+      {% endif %}
+    </div>
+
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.main-nav').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-wrap">
+      {% for category, message in messages %}
+        <div class="flash flash-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark">RN</span>
+      <span class="brand-name">Hotel&nbsp;RN</span>
+      <p>A quiet, well-kept address in the heart of the city.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Explore</h4>
+      <a href="{{ url_for('rooms') }}">Rooms</a>
+      <a href="{{ url_for('services') }}">Services</a>
+      <a href="{{ url_for('about') }}">About us</a>
+    </div>
+    <div class="footer-links">
+      <h4>Get in touch</h4>
+      <a href="{{ url_for('contact') }}">Contact us</a>
+      <a href="{{ url_for('feedback') }}">Leave feedback</a>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; {{ 2026 }} Hotel RN. All rights reserved.</div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Feedback — Hotel RN{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <p class="eyebrow">Admin</p>
+  <h1>Guest feedback</h1>
+</section>
+
+<section class="section">
+  <div class="admin-nav">
+    <a href="{{ url_for('admin_dashboard') }}">Overview</a>
+    <a href="{{ url_for('admin_bookings') }}">Bookings</a>
+    <a href="{{ url_for('admin_rooms') }}">Rooms</a>
+    <a href="{{ url_for('admin_messages') }}">Messages</a>
+    <a href="{{ url_for('admin_feedback') }}" class="active">Feedback</a>
+  </div>
+
+  <div class="card-list">
+    {% for f in feedback %}
+    <div class="info-card">
+      <div class="info-card-head">
+        <strong>{{ f.name }}</strong>
+        <span class="rating-pill">{{ f.rating }} / 5</span>
+      </div>
+      <p class="info-card-meta">{{ f.email }} · {{ f.created_at.strftime('%d %b %Y, %H:%M') }}</p>
+      <p>{{ f.message }}</p>
+    </div>
+    {% else %}
+    <p>No feedback yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

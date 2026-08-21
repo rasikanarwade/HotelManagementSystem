@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}My Bookings — Hotel RN{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <p class="eyebrow">Your reservations</p>
+  <h1>My bookings</h1>
+</section>
+
+<section class="section">
+  {% if bookings %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Room</th>
+          <th>Check-in</th>
+          <th>Check-out</th>
+          <th>Guests</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in bookings %}
+        <tr>
+          <td>{{ b.room.room_type }}</td>
+          <td>{{ b.check_in.strftime('%d %b %Y') }}</td>
+          <td>{{ b.check_out.strftime('%d %b %Y') }}</td>
+          <td>{{ b.guests }}</td>
+          <td><span class="status-pill status-{{ b.status }}">{{ b.status }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p>You don't have any bookings yet. <a href="{{ url_for('rooms') }}">Browse rooms</a> to get started.</p>
+  {% endif %}
+</section>
+{% endblock %}
